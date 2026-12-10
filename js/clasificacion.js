@@ -7,13 +7,90 @@
 const ESCUDO_EJEMPLO = "img/escudos/escudo-ejemplo.svg";
 
 // ----- DATOS (más adelante podrían venir de una base de datos) -----
+
 const equipos = [
-    { nombre: "Jugones",         escudo: ESCUDO_EJEMPLO, pg: 15, pe: 3, pp: 2,  gf: 50, gc: 23 },
-    { nombre: "Inter Dóner",     escudo: ESCUDO_EJEMPLO, pg: 13, pe: 4, pp: 3,  gf: 40, gc: 27 },
-    { nombre: "Octopus",         escudo: ESCUDO_EJEMPLO, pg: 10, pe: 5, pp: 5,  gf: 39, gc: 15 },
-    { nombre: "Chocos",          escudo: ESCUDO_EJEMPLO, pg: 8,  pe: 7, pp: 5,  gf: 25, gc: 34 },
-    { nombre: "Nottingam Presa", escudo: ESCUDO_EJEMPLO, pg: 4,  pe: 6, pp: 10, gf: 12, gc: 67 }
+  {
+    nombre: "Jugones",
+    escudo: ESCUDO_EJEMPLO,
+    pg: 15,
+    pe: 3,
+    pp: 2,
+    gf: 50,
+    gc: 23,
+    jugadores: [
+      "Umar Sadiq",
+      "Iker Martín",
+      "Dani Romero",
+      "Marcos Vidal",
+      "Álex Torres",
+    ],
+  },
+  {
+    nombre: "Inter Dóner",
+    escudo: ESCUDO_EJEMPLO,
+    pg: 13,
+    pe: 4,
+    pp: 3,
+    gf: 40,
+    gc: 27,
+    jugadores: [
+      "Youssef Benali",
+      "Sergio Molina",
+      "Karim Haddad",
+      "Pablo Ríos",
+      "Adrián Costa",
+    ],
+  },
+  {
+    nombre: "Octopus",
+    escudo: ESCUDO_EJEMPLO,
+    pg: 10,
+    pe: 5,
+    pp: 5,
+    gf: 39,
+    gc: 15,
+    jugadores: [
+      "Hugo Navarro",
+      "Mateo Gil",
+      "Lucas Ferrer",
+      "Enzo Ruiz",
+      "David Soler",
+    ],
+  },
+  {
+    nombre: "Chocos",
+    escudo: ESCUDO_EJEMPLO,
+    pg: 8,
+    pe: 7,
+    pp: 5,
+    gf: 25,
+    gc: 34,
+    jugadores: [
+      "Álvaro Peña",
+      "Bruno Campos",
+      "Ismael Cruz",
+      "Nico Ortega",
+      "Joel Martín",
+    ],
+  },
+  {
+    nombre: "Nottingam Presa",
+    escudo: ESCUDO_EJEMPLO,
+    pg: 4,
+    pe: 6,
+    pp: 10,
+    gf: 12,
+    gc: 67,
+    jugadores: [
+      "Samuel Ortega",
+      "Iván Rubio",
+      "Leo Castillo",
+      "Eric Santos",
+      "Raúl Méndez",
+    ],
+  },
 ];
+
 
 const jugadorSemana = {
     nombre: "Umar Sadiq",
@@ -123,6 +200,87 @@ function pintarJugadorSemana() {
         '</div>';
 }
 
+
+// ----- FORMULARIO DE CANDIDATURAS -----
+
+// Rellena el desplegable con los equipos disponibles.
+function rellenarEquiposCandidatura() {
+
+    const desplegableEquipo = document.getElementById("equipoJugador");
+
+    equipos.forEach(function (equipo) {
+
+        const opcion = document.createElement("option");
+
+        opcion.value = equipo.nombre;
+        opcion.textContent = equipo.nombre;
+
+        desplegableEquipo.appendChild(opcion);
+    });
+}
+
+
+// Actualiza los jugadores cuando seleccionamos un equipo.
+function actualizarJugadoresCandidatura() {
+
+    const desplegableEquipo = document.getElementById("equipoJugador");
+    const desplegableJugador = document.getElementById("jugadorNominado");
+
+    // Obtenemos el equipo seleccionado.
+    const nombreEquipo = desplegableEquipo.value;
+
+    // Buscamos ese equipo dentro del array.
+    const equipoSeleccionado = equipos.find(function (equipo) {
+        return equipo.nombre === nombreEquipo;
+    });
+
+    // Borramos las opciones anteriores.
+    desplegableJugador.innerHTML = "";
+
+    // Añadimos una opción inicial.
+    const opcionInicial = document.createElement("option");
+
+    opcionInicial.value = "";
+    opcionInicial.textContent = "Selecciona un jugador";
+    opcionInicial.disabled = true;
+    opcionInicial.selected = true;
+
+    desplegableJugador.appendChild(opcionInicial);
+
+    // Si existe el equipo, añadimos sus jugadores.
+    if (equipoSeleccionado) {
+
+        equipoSeleccionado.jugadores.forEach(function (jugador) {
+
+            const opcion = document.createElement("option");
+
+            opcion.value = jugador;
+            opcion.textContent = jugador;
+
+            desplegableJugador.appendChild(opcion);
+        });
+
+        // Activamos el desplegable.
+        desplegableJugador.disabled = false;
+
+    } else {
+
+        // Si no hay equipo, desactivamos el desplegable.
+        desplegableJugador.disabled = true;
+    }
+}
+
 // ----- ARRANQUE -----
+
 pintarTabla();
 pintarJugadorSemana();
+
+// Rellenamos el desplegable de equipos.
+rellenarEquiposCandidatura();
+
+// Escuchamos cuando el usuario cambia de equipo.
+document.getElementById("equipoJugador").addEventListener(
+    "change",
+    actualizarJugadoresCandidatura
+);
+

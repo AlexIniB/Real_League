@@ -284,3 +284,12 @@ document.getElementById("equipoJugador").addEventListener(
     actualizarJugadoresCandidatura
 );
 
+
+// Confirmación visual al presentar una candidatura válida.
+document.querySelector(".formulario-candidatura").addEventListener(
+    "submit",
+    function (evento) {
+        evento.preventDefault();
+        alert("¡Tu candidatura se ha enviado correctamente!");
+    }
+);

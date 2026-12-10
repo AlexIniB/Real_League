@@ -16,7 +16,7 @@ const equipos = [
 ];
 
 const jugadorSemana = {
-    nombre: "Umar Sadiq",
+    nombre: "Robert Lewanwiski",
     equipo: "Jugones",
     escudo: ESCUDO_EJEMPLO,
     posicion: "Delantero",

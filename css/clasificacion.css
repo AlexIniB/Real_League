@@ -454,6 +454,299 @@ img { display: block; max-width: 100%; }
         }
     }
 
+    
+/* ==========================================================
+   REAL LEAGUE - FORMULARIO DE CANDIDATURA
+   ========================================================== */
+
+/* ---------- SECCIÓN PRINCIPAL ---------- */
+
+.seccion-candidatura {
+    width: 100%;
+    max-width: 760px;
+    margin: 64px auto 0;
+}
+
+/* Título */
+.titulo-candidatura {
+    margin: 0 0 12px;
+    color: var(--verde);
+    font-size: 32px;
+    font-weight: 400;
+    text-align: center;
+    letter-spacing: 0.06em;
+}
+
+/* Descripción */
+.descripcion-candidatura {
+    max-width: 650px;
+    margin: 0 auto 32px;
+    color: var(--texto-suave);
+    font-size: 17px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* ---------- FORMULARIO ---------- */
+
+.formulario-candidatura {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    padding: 32px;
+    border: 1px solid var(--verde-oscuro);
+    border-radius: 14px;
+    background: var(--superficie);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- GRUPOS DE CAMPOS ---------- */
+
+.grupo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    margin: 0;
+    padding: 24px;
+    border: 1px solid var(--verde-oscuro);
+    border-radius: 10px;
+    background: var(--elevada);
+}
+
+.grupo-formulario legend {
+    padding: 0 12px;
+    color: var(--verde);
+    font-size: 23px;
+    letter-spacing: 0.06em;
+}
+
+/* ---------- CAMPOS ---------- */
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+}
+
+.campo-formulario label,
+.etiqueta-formulario {
+    display: block;
+    color: var(--texto);
+    font-size: 19px;
+}
+
+/* Inputs, desplegables y textarea */
+.campo-formulario input[type="text"],
+.campo-formulario input[type="email"],
+.campo-formulario input[type="password"],
+.campo-formulario input[type="tel"],
+.campo-formulario select,
+.campo-formulario textarea {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #405b4a;
+    border-radius: 7px;
+    background: #101914;
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    letter-spacing: normal;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Texto de ayuda dentro de los campos */
+.campo-formulario input::placeholder,
+.campo-formulario textarea::placeholder {
+    color: #84958a;
+    opacity: 1;
+}
+
+/* Efecto al seleccionar un campo */
+.campo-formulario input:focus,
+.campo-formulario select:focus,
+.campo-formulario textarea:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(53, 232, 137, 0.12);
+}
+
+/* Desplegables */
+.campo-formulario select {
+    cursor: pointer;
+}
+
+.campo-formulario select option {
+    background: var(--superficie);
+    color: var(--texto);
+}
+
+/* Desplegable desactivado */
+.campo-formulario select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Área de comentarios */
+.campo-formulario textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* Texto de ayuda */
+.campo-formulario small {
+    color: var(--texto-suave);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: normal;
+    line-height: 1.5;
+}
+
+/* ---------- OPCIONES RADIO ---------- */
+
+.opciones-radio {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 6px;
+}
+
+.opciones-radio label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--texto-suave);
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.opciones-radio input[type="radio"] {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: var(--verde);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ---------- PRIVACIDAD ---------- */
+
+.aceptar-privacidad {
+    padding: 16px;
+    border: 1px solid var(--verde-oscuro);
+    border-radius: 8px;
+    background: var(--elevada);
+}
+
+.aceptar-privacidad label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--texto-suave);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    letter-spacing: normal;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.aceptar-privacidad input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: var(--verde);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ---------- BOTÓN DE ENVÍO ---------- */
+
+.boton-candidatura {
+    width: 100%;
+    min-height: 58px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--verde);
+    color: var(--fondo);
+    font-family: var(--fuente);
+    font-size: 25px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.boton-candidatura:hover {
+    background: #27c875;
+    transform: translateY(-2px);
+}
+
+.boton-candidatura:active {
+    transform: translateY(0);
+}
+
+/* ==========================================================
+   RESPONSIVE - TABLETS Y MÓVILES
+   ========================================================== */
+
+@media (max-width: 650px) {
+
+    .seccion-candidatura {
+        margin-top: 48px;
+    }
+
+    .titulo-candidatura {
+        font-size: 26px;
+    }
+
+    .descripcion-candidatura {
+        font-size: 15px;
+        margin-bottom: 24px;
+    }
+
+    .formulario-candidatura {
+        padding: 16px;
+        gap: 18px;
+    }
+
+    .grupo-formulario {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .grupo-formulario legend {
+        font-size: 20px;
+    }
+
+    .campo-formulario label,
+    .etiqueta-formulario {
+        font-size: 17px;
+    }
+
+    .boton-candidatura {
+        font-size: 21px;
+    }
+}
+
+/* ---------- ACCESIBILIDAD ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .boton-candidatura,
+    .campo-formulario input,
+    .campo-formulario select,
+    .campo-formulario textarea {
+        transition: none;
+    }
+
+}
+
+
     .stat .stat-valor { min-width: 48px; }
 }
 

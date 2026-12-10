@@ -22,7 +22,7 @@ const jugadorSemana = {
     posicion: "Delantero",
     media: 9.2,
     goles: 5,
-    foto: "img/jugador-ejemplo.svg"
+    foto: "img/lewangif.webp"
 };
 
 // ----- FUNCIONES DE CÁLCULO -----
